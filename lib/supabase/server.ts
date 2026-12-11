@@ -1,6 +1,9 @@
+
 import "server-only";
+
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { Database } from "@/types/database.types";
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -13,7 +16,7 @@ export async function createClient() {
     throw new Error("Missing Supabase environment variables.");
   }
 
-  return createServerClient(
+  return createServerClient<Database>(
     supabaseUrl,
     supabasePublishableKey,
     {
